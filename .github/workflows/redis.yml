@@ -2,7 +2,9 @@ name: Redis container example
 on:
   pull_request:
     branches:
-      - redis
+      - main
+    paths:
+      - .github/workflows/redis.yml
 
 jobs:
   container-job:
