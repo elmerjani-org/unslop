@@ -9,6 +9,21 @@ on:
   workflow_dispatch:
 
 jobs:
+  hello-world-job:
+    name: A job to say hello
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Hello world action step
+        id: hello
+        uses: elmerjani-org/hello-world-javascript-action@v1.2
+        with:
+          who-to-greet: 'Mohamed El-Merjani'
+
+      - name: Print time of step
+        run: echo "the time was ${{ steps.hello.outputs.time }}"
+      
   build:
     runs-on: ubuntu-latest
     steps:
