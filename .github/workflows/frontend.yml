@@ -10,19 +10,20 @@ on:
 
 jobs:
   hello-world-job:
+    name: A job to say hello
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
-      - id: foo
-        uses: ./.github/actions/hello-world-composite-action
+      - name: Hello world action step
+        id: hello
+        uses: elmerjani-org/hello-world-javascript-action@v1.1
         with:
-          who-to-greet: 'Mona the Octocat'
+          who-to-greet: 'Mohamed El-Merjani'
 
-      - run: echo random-number "$RANDOM_NUMBER"
-        shell: bash
-        env:
-          RANDOM_NUMBER: ${{ steps.foo.outputs.random-number }}
+      - name: Print time of step
+        run: echo "the time was ${{ steps.hello.outputs.time }}"
+      
   build:
     runs-on: ubuntu-latest
     steps:
