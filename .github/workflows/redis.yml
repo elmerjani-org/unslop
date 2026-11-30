@@ -1,0 +1,29 @@
+name: Redis container example
+on: push 
+
+jobs:
+  container-job:
+    runs-on: ubuntu-latest
+    container: node:20-bookworm-slim
+
+    services:
+      redis:
+        image: redis
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v6
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Connect to Redis
+        run: node redis_client.js
+        env:
+          REDIS_HOST: redis
+          REDIS_PORT: 6379
