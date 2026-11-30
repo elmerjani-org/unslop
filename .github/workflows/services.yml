@@ -2,7 +2,9 @@ name: Redis container example
 on:
   pull_request:
     branches:
-      - redis
+      - main
+    paths:
+      - client.js
 
 jobs:
   # Label of the container job
