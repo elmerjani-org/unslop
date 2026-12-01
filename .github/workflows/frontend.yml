@@ -27,6 +27,7 @@ jobs:
     uses: elmerjani-org/hello-world-javascript-action/.github/workflows/reusable-workflow.yml@main
     with:
       name: Mohamed
+    secrets: inherit
 
   using_output_from_reusable_workflow:
     needs: calling_reusable_workflow
