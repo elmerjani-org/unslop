@@ -23,6 +23,17 @@ jobs:
 
       - name: Print time of step
         run: echo "the time was ${{ steps.hello.outputs.time }}"
+  calling_reusable_workflow:
+    uses: elmerjani-org/hello-world-javascript-action/.github/workflows/reusable-workflow.yml@main
+    with:
+      name: Mohamed
+
+  using_output_from_reusable_workflow:
+    needs: calling_reusable_workflow
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{needs.calling_reusable_workflow.outputs.firstWord}} ${{needs.calling_reusable_workflow.outputs.secondWord}}"
+    
       
   build:
     runs-on: ubuntu-latest
