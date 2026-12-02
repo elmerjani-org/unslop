@@ -5,8 +5,10 @@ jobs:
   job-1:
     runs-on: ubuntu-latest
     concurrency:
-      group: ci-${{ github.ref }}
-      queue: max
+      group: ${{ github.workflow }}-${{ github.ref }}
+      cancel-in-progress: true
     steps:
-      - uses: actions/checkout@v7
-      
+      - run: |
+          echo "Job 1 is running"
+          sleep 10
+          echo "Job 1 is done"
