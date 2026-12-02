@@ -1,0 +1,12 @@
+name: Test Concurrency
+on: push
+
+jobs:
+  job-1:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ci-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v7
+      
