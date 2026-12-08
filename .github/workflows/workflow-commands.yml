@@ -1,0 +1,21 @@
+name: Workdflow commands
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Test workflow commands
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::missing semicolon"
+          exit 1
+        
+        
+  
