@@ -13,8 +13,17 @@ jobs:
     name: Test workflow commands
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          echo "::error::missing semicolon"
+      - name: Set debug message
+        run: echo "::debug::set octocat variable"
+        
+      - name: Set Error message
+        run: echo "::error::missing semicolon"
+
+      - name: Set Notice message
+        run: echo "::notice::build successful"
+        
+      
+          
         
         
   
