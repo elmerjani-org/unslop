@@ -15,7 +15,6 @@ jobs:
     steps:
       - run: |
           echo "::error::missing semicolon"
-          exit 1
         
         
   
