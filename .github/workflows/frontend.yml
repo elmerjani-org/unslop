@@ -8,6 +8,16 @@ on:
       - main
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  id-token: write
+  issues: write
+
+
 jobs:
   hello-world-job:
     name: A job to say hello
@@ -23,6 +33,16 @@ jobs:
 
       - name: Print time of step
         run: echo "the time was ${{ steps.hello.outputs.time }}"
+
+      - name: failed step
+        id: failed_step
+        run: exit 1
+
+      - name: Always run step
+        if: always()
+        run: echo "${{ steps.failed_step.conclusion }}
+        
+        
   calling_reusable_workflow:
     uses: elmerjani-org/hello-world-javascript-action/.github/workflows/reusable-workflow.yml@main
     with:
