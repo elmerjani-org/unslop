@@ -40,7 +40,7 @@ jobs:
 
       - name: Always run step
         if: always()
-        run: echo "${{ steps.failed_step.conclusion }}
+        run: echo "${{ steps.failed_step.conclusion }}"
         
         
   calling_reusable_workflow:
