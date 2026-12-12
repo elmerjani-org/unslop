@@ -35,8 +35,8 @@ jobs:
       - name: Print time of step
         working-directory: src
         run: |
+          pwd
           echo "the time was ${{ steps.hello.outputs.time }}"
-          echo "$GITHUB_WORKSPACE"
 
       - name: failed step
         id: failed_step
