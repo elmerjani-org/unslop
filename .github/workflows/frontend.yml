@@ -22,7 +22,6 @@ jobs:
   hello-world-job:
     name: A job to say hello
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v7
 
@@ -40,6 +39,7 @@ jobs:
 
       - name: failed step
         id: failed_step
+        continue-on-error: true
         run: exit 1
 
       - name: Always run step
