@@ -36,6 +36,7 @@ jobs:
 
       - name: failed step
         id: failed_step
+        continue-on-error: true
         run: exit 1
 
       - name: Always run step
