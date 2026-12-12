@@ -33,7 +33,10 @@ jobs:
           who-to-greet: 'Mohamed El-Merjani'
 
       - name: Print time of step
-        run: echo "the time was ${{ steps.hello.outputs.time }}"
+        working-directory: src
+        run: |
+          echo "the time was ${{ steps.hello.outputs.time }}"
+          echo "$GITHUB_WORKSPACE"
 
       - name: failed step
         id: failed_step
